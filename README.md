@@ -1,6 +1,9 @@
-# ItemManager
+[![GitHub release](https://flat.badgen.net/github/release/adasjusk/ItemManager)](https://github.com/adasjusk/ItemManager)
+[![LabAPI Version](https://flat.badgen.net/static/LabAPI%20Version/v1.1.7)](https://github.com/northwood-studios/LabAPI)
+[![License](https://flat.badgen.net/github/license/adasjusk/ItemManager)](https://github.com/adasjusk/ItemManager/blob/main/LICENSE)
 
-SCP: Secret Laboratory **LabAPI 1.1.7** plugin with three features:
+
+# ItemManager
 
 1. **LCZ Cleaner** — after 20 minutes of round time (LCZ is decontaminated anyway), every leftover
    item pickup and dead body in the Light Containment Zone is deleted, and the zone keeps being
