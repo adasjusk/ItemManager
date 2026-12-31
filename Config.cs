@@ -1,23 +1,15 @@
 using System.Collections.Generic;
+using InventorySystem.Items;
 using MapGeneration;
 
 namespace ItemManager
 {
     public class AutoSpawnRule
     {
-        /// <summary>Zone whose rooms are used for this rule.</summary>
         public FacilityZone Zone { get; set; } = FacilityZone.LightContainment;
-
-        /// <summary>Optional room filter. Empty = any room in the zone.</summary>
         public List<RoomName> Rooms { get; set; } = new List<RoomName>();
-
-        /// <summary>Item pool; each spawn picks a random entry.</summary>
         public List<ItemType> Items { get; set; } = new List<ItemType> { ItemType.Medkit };
-
-        /// <summary>How many items this rule spawns per round.</summary>
         public int Count { get; set; } = 3;
-
-        /// <summary>Attach the colored glow light to these items.</summary>
         public bool Glow { get; set; } = true;
     }
 
@@ -53,12 +45,8 @@ namespace ItemManager
         public float MoverDropHeight { get; set; } = 1.2f;
         public float MoverCollectRadius { get; set; } = 8f;
         public float MoverDelaySeconds { get; set; } = 0.4f;
-        /// <summary>Automatically spawn glowing items in random rooms at round start.</summary>
         public bool AutoSpawnerEnabled { get; set; } = true;
-
-        /// <summary>Delay (seconds) after round start before the automatic spawns happen.</summary>
         public float AutoSpawnDelaySeconds { get; set; } = 5f;
-
         public List<AutoSpawnRule> AutoSpawnRules { get; set; } = new List<AutoSpawnRule>
         {
             // medical
@@ -81,7 +69,6 @@ namespace ItemManager
                 Count = 4,
             },
 
-            // keycards: low tier in LCZ, better ones deeper in the facility
             new AutoSpawnRule
             {
                 Zone = FacilityZone.LightContainment,
@@ -101,7 +88,6 @@ namespace ItemManager
                 Count = 2,
             },
 
-            // guns: pistols in LCZ, stronger guns in HCZ/EZ, always with matching ammo in the pool
             new AutoSpawnRule
             {
                 Zone = FacilityZone.LightContainment,

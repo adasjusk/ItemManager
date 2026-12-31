@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using InventorySystem.Items;
 using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using MEC;
@@ -14,7 +15,6 @@ namespace ItemManager.Features
     {
         private static Config Cfg => ItemManagerPlugin.Cfg;
         private CoroutineHandle _routine;
-
         public void Start()
         {
             ServerEvents.RoundStarted += OnRoundStarted;
@@ -41,19 +41,13 @@ namespace ItemManager.Features
         private static IEnumerator<float> SpawnRoutine()
         {
             yield return Timing.WaitForSeconds(Mathf.Max(0.5f, Cfg.AutoSpawnDelaySeconds));
-
             int total = 0;
             foreach (AutoSpawnRule rule in Cfg.AutoSpawnRules)
             {
                 try
-                {
-                    total += SpawnRule(rule);
-                }
+                {total += SpawnRule(rule);}
                 catch (Exception ex)
-                {
-                    Logger.Error($"Auto spawn rule ({rule.Zone}) failed: {ex}");
-                }
-
+                {Logger.Error($"Auto spawn rule ({rule.Zone}) failed: {ex}");}
                 yield return Timing.WaitForOneFrame;
             }
 
@@ -67,8 +61,7 @@ namespace ItemManager.Features
                 return 0;
 
             List<Room> candidates = Room.List
-                .Where(r => r != null && !r.IsDestroyed && r.Zone == rule.Zone
-                            && (rule.Rooms == null || rule.Rooms.Count == 0 || rule.Rooms.Contains(r.Name)))
+                .Where(r => r != null && !r.IsDestroyed && r.Zone == rule.Zone && (rule.Rooms == null || rule.Rooms.Count == 0 || rule.Rooms.Contains(r.Name)))
                 .ToList();
 
             if (candidates.Count == 0)

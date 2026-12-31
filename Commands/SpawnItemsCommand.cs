@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using CommandSystem;
 using ItemManager.Features;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -14,7 +15,6 @@ namespace ItemManager.Commands
     public sealed class SpawnItemsCommand : ICommand
     {
         private static Config Cfg => ItemManagerPlugin.Cfg;
-
         private static readonly Dictionary<string, ItemType[]> Presets = new Dictionary<string, ItemType[]>(StringComparer.OrdinalIgnoreCase)
         {
             ["medical"] = new[]
@@ -78,8 +78,7 @@ namespace ItemManager.Commands
 
             if (string.Equals(args[0], "list", StringComparison.OrdinalIgnoreCase))
             {
-                response = "Presets: " + string.Join(", ", Presets.Keys) + ", random.\n"
-                         + "Any ItemType name also works (e.g. Medkit, KeycardO5, GunAK, SCP500). Partial names match too (e.g. 'med', 'o5').";
+                response = "Presets: " + string.Join(", ", Presets.Keys) + ", random.\n" + "Any ItemType name also works (e.g. Medkit, KeycardO5, GunAK, SCP500). Partial names match too (e.g. 'med', 'o5').";
                 return true;
             }
 
@@ -173,17 +172,14 @@ namespace ItemManager.Commands
             Vector3 target = column + Vector3.up * 0.5f;
             if (Physics.Linecast(eye, target, out RaycastHit wallHit, -1, QueryTriggerInteraction.Ignore))
                 column = wallHit.point + (eye - target).normalized * 0.4f;
-
             float y;
             if (Physics.Raycast(column + Vector3.up * 0.6f, Vector3.down, out RaycastHit groundHit, 6f, -1, QueryTriggerInteraction.Ignore))
                 y = groundHit.point.y + 0.35f;
             else
                 y = origin.y + 0.2f;
-
             Pickup pickup = Pickup.Create(type, new Vector3(column.x, y + Random.Range(0f, 0.4f), column.z), Random.rotation);
             if (pickup == null)
                 return false;
-
             ItemGlow.Attach(pickup);
             return true;
 }   }   }

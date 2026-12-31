@@ -13,9 +13,7 @@ namespace ItemManager.Features
     internal sealed class LczCleaner
     {
         private static Config Cfg => ItemManagerPlugin.Cfg;
-
         private CoroutineHandle _routine;
-
         public void Start()
         {
             ServerEvents.RoundStarted += OnRoundStarted;
@@ -52,13 +50,12 @@ namespace ItemManager.Features
             {
                 try
                 {
-                    Sweep();
+                    // LCZ still reachable
+                    if (Decontamination.IsDecontaminating)
+                        Sweep();
                 }
                 catch (Exception ex)
-                {
-                    Logger.Error($"LCZ cleanup sweep failed: {ex}");
-                }
-
+                {Logger.Error($"LCZ cleanup sweep failed: {ex}");}
                 yield return Timing.WaitForSeconds(Mathf.Max(5f, Cfg.CleanerIntervalSeconds));
             }
         }
@@ -67,7 +64,6 @@ namespace ItemManager.Features
         {
             int items = 0;
             int corpses = 0;
-
             foreach (Pickup pickup in Pickup.List.ToList())
             {
                 if (pickup == null || pickup.IsDestroyed || pickup.IsInUse)

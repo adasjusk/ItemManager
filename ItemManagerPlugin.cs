@@ -11,15 +11,14 @@ namespace ItemManager
         public override string Name => "ItemManager";
         public override string Description => "LCZ item/corpse cleanup, death drops teleported to the surface, glowing item spawner.";
         public override string Author => "adasjusk";
-        public override Version Version => new Version(1, 1, 0);
-        public override Version RequiredApiVersion => new Version(1, 1, 7);
+        public override Version Version => new Version(2, 0, 0);
+        public override Version RequiredApiVersion => new Version(LabApi.Features.LabApiProperties.CompiledVersion);
         private LczCleaner _cleaner;
         private DeathItemMover _mover;
         private AutoSpawner _autoSpawner;
         public override void Enable()
         {
             Instance = this;
-
             if (!Config.IsEnabled)
             {
                 Logger.Warn("ItemManager is disabled via config.");

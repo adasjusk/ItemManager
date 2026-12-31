@@ -28,13 +28,15 @@ namespace ItemManager.Features
 
         private static void MoveDrops(ReferenceHub owner, Vector3 deathPosition)
         {
+            // plugin was disabled
+            if (ItemManagerPlugin.Instance == null)
+                return;
+
             try
             {
                 float collectSqr = Cfg.MoverCollectRadius * Cfg.MoverCollectRadius;
                 List<Pickup> drops = Pickup.List
-                    .Where(p => p != null && !p.IsDestroyed && p.IsSpawned
-                                && p.LastOwner?.ReferenceHub == owner
-                                && (p.Position - deathPosition).sqrMagnitude <= collectSqr)
+                    .Where(p => p != null && !p.IsDestroyed && p.IsSpawned && p.LastOwner?.ReferenceHub == owner && (p.Position - deathPosition).sqrMagnitude <= collectSqr)
                     .ToList();
 
                 if (drops.Count == 0)
@@ -42,13 +44,10 @@ namespace ItemManager.Features
                 Vector3 anchor = new Vector3(Cfg.MoverTargetX, Cfg.MoverTargetY, Cfg.MoverTargetZ);
                 foreach (Pickup pickup in drops)
                     ScatterTeleport(pickup, anchor);
-
                 Logger.Debug($"Moved {drops.Count} death drop(s) to the surface drop zone.", Cfg.Debug);
             }
             catch (Exception ex)
-            {
-                Logger.Error($"Failed to move death drops: {ex}");
-            }
+            {Logger.Error($"Failed to move death drops: {ex}");}
         }
 
         private static void ScatterTeleport(Pickup pickup, Vector3 anchor)

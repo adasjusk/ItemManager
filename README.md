@@ -1,15 +1,15 @@
 [![GitHub release](https://flat.badgen.net/github/release/adasjusk/ItemManager)](https://github.com/adasjusk/ItemManager)
-[![LabAPI Version](https://flat.badgen.net/static/LabAPI%20Version/v1.1.7)](https://github.com/northwood-studios/LabAPI)
+[![LabAPI Version](https://flat.badgen.net/static/LabAPI%20Version/v2.0.0)](https://github.com/northwood-studios/LabAPI)
 [![License](https://flat.badgen.net/github/license/adasjusk/ItemManager)](https://github.com/adasjusk/ItemManager/blob/main/LICENSE)
 
 
 # ItemManager
 
-1. **LCZ Cleaner** — after 20 minutes of round time (LCZ is decontaminated anyway), every leftover
+1. **LCZ Cleaner** — after 20 minutes of round time, and only once LCZ decontamination has begun, every leftover
    item pickup and dead body in the Light Containment Zone is deleted, and the zone keeps being
    swept every 60 seconds so the server stops simulating junk nobody can reach.
 2. **Death Item Mover** — when a player dies, everything they dropped (items, ammo, armor) is
-   teleported to the Surface near the A elevators at `(0.007, 300.96, 0.125)`, scattered randomly
+   teleported to the Surface near the A elevators at `(0.007, 301.96, 0.125)`, scattered randomly
    in a circle and dropped ~1 m above the floor so physics settles each piece
    on the ground.
 3. **Glowing Item Spawner** — RemoteAdmin command that spawns items scattered on the floor of the
@@ -40,7 +40,7 @@ The config is generated on first start at `LabAPI\configs\<port or global>\ItemM
 | `cleaner_interval_seconds` | `60`                     | sweep frequency once active                                                   |
 | `cleaner_remove_ragdolls`  | `true`                   | also delete corpses in LCZ                                                    |
 | `cleaner_all_lcz_items`    | `true`                   | delete everything in LCZ; set `false` to only delete `cleaner_low_tier_items` |
-| `mover_target_x/y/z`       | `0.007 / 300.96 / 0.125` | surface drop zone near A elevators                                            |
+| `mover_target_x/y/z`       | `0.007 / 301.96 / 0.125` | surface drop zone near A elevators                                            |
 | `mover_scatter_radius`     | `3.5`                    | scatter circle radius for moved death drops                                   |
 | `spawner_glow_enabled`     | `true`                   | glow lights on spawned items                                                  |
 | `auto_spawner_enabled`     | `true`                   | automatic glowing item spawns at round start                                  |

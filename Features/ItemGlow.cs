@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using InventorySystem.Items;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Events.Arguments.ServerEvents;
 using LabApi.Events.Handlers;
@@ -10,9 +11,7 @@ namespace ItemManager.Features
     internal static class ItemGlow
     {
         private static readonly Dictionary<ushort, LightSourceToy> ActiveLights = new Dictionary<ushort, LightSourceToy>();
-
         private static Config Cfg => ItemManagerPlugin.Cfg;
-
         public static void Start()
         {
             PlayerEvents.PickedUpItem += OnPickedUpItem;
@@ -34,6 +33,9 @@ namespace ItemManager.Features
                 return;
 
             LightSourceToy light = LightSourceToy.Create(new Vector3(0f, 0.15f, 0f), pickup.Transform);
+            if (light == null)
+                return;
+
             light.Type = LightType.Point;
             light.Color = ResolveColor(pickup.Type, pickup.Category);
             light.Range = Cfg.SpawnerGlowRange;
@@ -58,9 +60,7 @@ namespace ItemManager.Features
         }
 
         private static void OnRoundRestarted()
-        {
-            ActiveLights.Clear();
-        }
+        {ActiveLights.Clear();}
 
         private static void Remove(ushort serial)
         {
@@ -103,6 +103,5 @@ namespace ItemManager.Features
                 case ItemCategory.Radio: fallback = "#2E86C1"; break;
                 default: fallback = Cfg.GlowFallbackColor; break;
             }
-
             return ColorUtility.TryParseHtmlString(fallback, out Color color) ? color : Color.white;
 }   }  }
